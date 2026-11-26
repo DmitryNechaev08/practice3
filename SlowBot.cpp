@@ -13,3 +13,9 @@ double SlowBot::generateAttackTime() {
 double SlowBot::getWindupDuration() {
 	return 0.7;
 }
+char SlowBot::getSymbol() const {
+	return 'O';
+}
+std::string SlowBot::getName() const {
+	return "Медленный Сумоист";
+}

@@ -1,7 +1,7 @@
+#pragma once
 #include "BotSumo.hpp"
 #include "SlowBot.hpp"
 #include "AggressiveBot.hpp"
-#pragma once
 
 class SumoFactory {
 public:

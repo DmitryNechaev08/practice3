@@ -2,10 +2,13 @@
 #include <conio.h>
 
 
-bool isSpacePressed() {
-    if (_kbhit()) {
-        int c = _getch();
-        return c == ' ';
+class Input {
+public:
+    bool isSpacePressed() {
+        if (_kbhit()) {
+            int c = _getch();
+            return c == ' ';
+        }
+        return false;
     }
-    return false;
-}
+};

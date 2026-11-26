@@ -1,5 +1,5 @@
-#include "SumoWrestler.hpp"
 #pragma once
+#include "SumoWrestler.hpp"
 
 class BotSumo : public SumoWrestler {
 public:

@@ -7,7 +7,6 @@ BotSumo* SlowBotFactory::createBot() const {
 	return new SlowBot();
 }
 
-
 BotSumo* AggressiveBotFactory::createBot() const {
 	return new AggressiveBot();
 }

@@ -12,3 +12,9 @@ double AggressiveBot::generateAttackTime() {
 double AggressiveBot::getWindupDuration() {
 	return 0.3;
 }
+char AggressiveBot::getSymbol() const {
+	return 'O';
+}
+std::string AggressiveBot::getName() const {
+	return "Агрессивный сумоист";// в h
+}
