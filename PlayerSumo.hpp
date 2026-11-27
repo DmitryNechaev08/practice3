@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include "SumoWrestler.hpp"
 
 class PlayerSumo : public SumoWrestler {

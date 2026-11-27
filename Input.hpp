@@ -1,7 +1,6 @@
 #pragma once
 #include <conio.h>
 
-
 class Input {
 public:
     bool isSpacePressed() {
@@ -10,5 +9,10 @@ public:
             return c == ' ';
         }
         return false;
+    }
+    void clearKeyBuffer() {
+        while (_kbhit()) {
+            _getch();
+        }
     }
 };

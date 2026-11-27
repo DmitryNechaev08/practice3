@@ -1,4 +1,3 @@
-#include "BotSumo.hpp"
 #include "AggressiveBot.hpp"
 #include <random>
 
@@ -16,5 +15,5 @@ char AggressiveBot::getSymbol() const {
 	return 'O';
 }
 std::string AggressiveBot::getName() const {
-	return "Агрессивный сумоист";// в h
+	return "Агрессивный сумоист";
 }

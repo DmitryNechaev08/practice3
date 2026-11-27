@@ -1,7 +1,5 @@
 #pragma once
 #include "BotSumo.hpp"
-#include "SlowBot.hpp"
-#include "AggressiveBot.hpp"
 
 class SumoFactory {
 public:
@@ -15,6 +13,11 @@ public:
 };
 
 class AggressiveBotFactory : public SumoFactory {
+public:
+	BotSumo* createBot() const;
+};
+
+class TricksterBotFactory : public SumoFactory {
 public:
 	BotSumo* createBot() const;
 };

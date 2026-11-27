@@ -2,6 +2,7 @@
 #include "SlowBot.hpp"
 #include "AggressiveBot.hpp"
 #include "SumoFactory.hpp"
+#include "TricksterBot.hpp"
 
 BotSumo* SlowBotFactory::createBot() const {
 	return new SlowBot();
@@ -9,4 +10,8 @@ BotSumo* SlowBotFactory::createBot() const {
 
 BotSumo* AggressiveBotFactory::createBot() const {
 	return new AggressiveBot();
+}
+
+BotSumo* TricksterBotFactory::createBot() const {
+	return new TricksterBot();
 }

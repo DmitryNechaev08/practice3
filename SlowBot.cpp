@@ -1,4 +1,3 @@
-#include "BotSumo.hpp"
 #include "SlowBot.hpp"
 #include <random>
 
