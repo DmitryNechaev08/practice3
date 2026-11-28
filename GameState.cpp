@@ -34,6 +34,7 @@ void GameState::run() {
 				std::cout << "\nПобеда";
 				delete enemy;
 				victoryCount++;
+				abilityCharge++;
 				break;
 			}
 			else if (fightNumber >= maxFight) {
@@ -55,20 +56,27 @@ void GameState::run() {
 				double elapsed = std::chrono::duration<double>(current_time - start_time).count();
 				prevInWindow = inWindow;
 				inWindow = (elapsed >= AttackTime - enemy->getWindupDuration()) && (elapsed < AttackTime);
+				char key = Inp.getKey();
 				if (elapsed > AttackTime) {
 					playerPos -= botHit;
 					botPos -= botHit;
 					resolved = true;
 				}
-				else if (inWindow and Inp.isSpacePressed()) {
+				else if ((key == 'q' or key == 'Q') and abilityCharge > 0) {
+					playerPos += 2;
+					botPos += 2;
+					abilityCharge--;
+					resolved = true;
+				}
+				else if (inWindow and key == ' ') {
 					botPos += playerHit;
 					playerPos += playerHit;
 					resolved = true;
 				}
-				else if (Inp.isSpacePressed() and !inWindow) {
+				else if (key == ' ' and !inWindow) {
 					playerPos -= playerMiss;
 					botPos -= playerMiss;
-					resolved = true;//в switch case
+					resolved = true;
 				}
 				else {
 					if (prevInWindow != inWindow) {
@@ -103,6 +111,7 @@ void GameState::run() {
 
 void GameState::render() {
 	system("cls");
+	std::cout << "Заряд способности: " << abilityCharge << " (Q)" << std::endl;
 	std::cout << "Раунд: " << round << std::endl;
 	std::cout << "Столкновение: " << fightNumber << std::endl;
 	std::cout << "Противник: " << enemy->getName() << std::endl;

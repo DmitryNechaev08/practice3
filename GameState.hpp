@@ -4,6 +4,7 @@
 
 class GameState {
 public:
+	int abilityCharge = 0;
 	int botHit = 2;
 	int playerHit = 3;
 	int playerMiss = 1;

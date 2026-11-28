@@ -3,12 +3,11 @@
 
 class Input {
 public:
-    bool isSpacePressed() {
+    char getKey() {
         if (_kbhit()) {
-            int c = _getch();
-            return c == ' ';
+            return static_cast<char>(_getch());
         }
-        return false;
+        return 0;
     }
     void clearKeyBuffer() {
         while (_kbhit()) {
